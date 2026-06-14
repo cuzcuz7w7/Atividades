@@ -1,0 +1,15 @@
+// 15 - Crie uma lista de produtos e exiba apenas os produtos com preço maior que R$ 100,00
+using System;
+
+public class HelloWorld
+{
+    public static void Main(string[] args)
+    {
+      decimal[] sapatos = { 45.90m, 62.54m, 100.00m, 180.67m, 284.43m, 530.98m, 458.34m, 67.69m, 102.12m, 55.98m};
+      for (int i = 0; i < sapatos.Length; i++){
+          if (sapatos[i] > 100.00m){
+              Console.WriteLine(sapatos[i]);
+          }
+      }
+    }
+}

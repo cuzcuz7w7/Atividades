@@ -1,0 +1,28 @@
+// 17 - Crie uma classe Aluno com Nome, Nota1, Nota2 e um método para calcular a média
+using System;
+
+public class Aluno{
+        public string nome{get; set;}
+        public decimal nota1{get; set;}
+        public decimal nota2{get; set;}
+    
+  public decimal media(){
+      return (nota1 + nota2) / 2;
+  }
+}
+public class Programa{
+ public static void Main(string[] args){
+     
+  Aluno cadastro = new Aluno();
+  
+  Console.WriteLine("Digite seu nome: ");
+  cadastro.nome = Console.ReadLine();
+  Console.WriteLine("Digite sua nota do 1 semestre: ");
+  cadastro.nota1 = decimal.Parse(Console.ReadLine());
+  Console.WriteLine("Digite sua nota do 2 semestre: ");
+  cadastro.nota2 = decimal.Parse(Console.ReadLine());
+  Console.WriteLine("A sua media e: ");
+  decimal Media = cadastro.media();
+  Console.WriteLine(Media);
+}
+}

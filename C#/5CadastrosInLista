@@ -1,0 +1,21 @@
+// 12 - Um programa que permite cadastra 5 produtos de uma lista
+using System;
+using System.Collections.Generic;
+
+public class HelloWorld
+{
+    public static void Main(string[] args)
+    {
+        List<string> cesta = new List<string>();
+        for (int i = 0; i < 5; i++){
+        Console.WriteLine("Tipo do bolo: ");
+        string produto = Console.ReadLine();
+        cesta.Add(produto);
+        }
+        //CESTAS é analise de cada variavel dentro da lista inteira(CEST é a lista inteira)
+        Console.Write("Na cesta, vc tem os seguintes sabores: ");
+        foreach (string cestas in cesta){
+            Console.WriteLine(cestas);
+        }
+    }
+}

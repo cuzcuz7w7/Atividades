@@ -1,0 +1,56 @@
+//19 - Crie uma classe ContaBancaria com métodos para depositar, sacar e consultar saldo
+using System;
+
+public class Banco{
+    // Private SET, para não alterar o valor real da conta quando chamamos o metado no void Main. Ele só altera na propria classe Banco
+    public decimal saldo {get; private set;}
+    
+    public void Sacar(decimal valor){
+        if (valor > 0 && valor <= saldo){
+             saldo -= valor;
+             Console.WriteLine($"Valor de R${valor} sacado com sucesso!"); }
+             else if (valor > saldo){
+                 Console.Write("Vc NN tem dinheiro suficiente para sacar");} else {
+                     Console.Write("Valor invalido.");
+                 }
+    }
+    public void Depositar(decimal valor){
+       if (valor > 0){
+            saldo += valor;
+            Console.WriteLine($"Vc depositou R$ {valor} na conta!");
+       }
+    }
+    public void SaldoFinal(){
+        Console.WriteLine($"Vc tem R$ {saldo} na sua conta.");
+    }
+}
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        Banco User = new Banco();
+        int opcao;
+        do {
+            Console.Write("\nEscolha uma opcao:\n");
+            Console.WriteLine("0 - Sair");
+            Console.WriteLine("1 - Sacar do saldo");
+            Console.WriteLine("2 - Depositar um valor");
+            Console.WriteLine("3 - Ver saldo\n");
+            
+            opcao = int.Parse(Console.ReadLine());
+            
+            switch (opcao){
+            case 0: Console.WriteLine("Saindo..."); break;
+            case 1: Console.WriteLine("Digite o valor do saque");
+            decimal Saque = decimal.Parse(Console.ReadLine()); 
+            User.Sacar(Saque);break;
+            case 2:Console.WriteLine("Digite o valor do deposito");
+            decimal Depo = decimal.Parse(Console.ReadLine()); 
+            User.Depositar(Depo);break;
+            case 3: User.SaldoFinal();break;
+            default:Console.WriteLine("Opção inválida!");break;
+            }
+            
+        } while (opcao != 0);
+    }
+}
